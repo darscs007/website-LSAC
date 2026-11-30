@@ -1,0 +1,197 @@
+.site-shell {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 0 36px rgba(0, 0, 0, 0.18);
+}
+
+.navbar {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  aspect-ratio: 1920 / 112;
+  line-height: 0;
+}
+
+.navbar-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.logo {
+  display: none;
+}
+
+.navbar-actions {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.navbar-actions button {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  font-size: 0;
+  cursor: pointer;
+}
+
+.navbar-actions .search-link {
+  left: 75.6%;
+  width: 7%;
+  transform: translateX(-50%);
+}
+
+.navbar-actions .nav-button:nth-of-type(2) {
+  left: 84.15%;
+  width: 6.5%;
+  transform: translate(-50%, -4%);
+}
+
+.navbar-actions .nav-button:nth-of-type(3) {
+  left: 93.2%;
+  width: 8.2%;
+  transform: translate(-50%, -4%);
+}
+
+.navbar-actions .active {
+  background-image: url("./assets/Rectangle 69.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: clamp(60px, 6vw, 130px) auto;
+}
+
+.auth-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 84px);
+  overflow: hidden;
+  padding: 24px 20px;
+  background: #fff;
+}
+
+.auth-graphic {
+  position: absolute;
+}
+
+.turtle-graphic {
+  top: 38px;
+  left: 8%;
+  width: min(24vw, 350px);
+  height: min(24vw, 350px);
+  object-fit: contain;
+}
+
+.phone-graphic {
+  top: 12px;
+  right: -3%;
+  width: min(40vw, 570px);
+  height: auto;
+}
+
+.background-graphic {
+  bottom: -5px;
+  left: 3%;
+  width: min(58vw, 820px);
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 50px;
+    aspect-ratio: auto;
+    padding: 0 12px;
+    border-radius: 0 0 8px 8px;
+    background: #304fd5;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  }
+
+  .navbar-image {
+    display: none;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .logo strong {
+    font-size: 22px;
+  }
+
+  .navbar-actions {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    width: auto;
+    height: 100%;
+  }
+
+  .navbar-actions button {
+    position: relative;
+    top: auto;
+    width: auto;
+    height: auto;
+    padding: 5px 6px;
+    color: white;
+    font-size: 10px;
+    line-height: 1;
+    transform: none;
+  }
+
+  .navbar-actions .search-link,
+  .navbar-actions .nav-button:nth-of-type(2),
+  .navbar-actions .nav-button:nth-of-type(3) {
+    left: auto;
+    width: auto;
+    transform: none;
+  }
+
+  .navbar-actions .active {
+    background-size: 100% 100%;
+  }
+
+  .auth-stage {
+    align-items: flex-start;
+    min-height: calc(100vh - 50px);
+    padding: 28px 14px;
+  }
+
+  .turtle-graphic {
+    top: 12px;
+    left: -45px;
+    width: 150px;
+    height: 150px;
+  }
+
+  .phone-graphic {
+    top: 18px;
+    right: -100px;
+    width: min(52vw, 280px);
+  }
+
+  .background-graphic {
+    bottom: 0;
+    left: -105px;
+    width: 390px;
+  }
+}
