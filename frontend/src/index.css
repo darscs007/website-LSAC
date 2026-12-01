@@ -11,6 +11,7 @@ body {
   background: #1d1d1d;
   color: #242424;
   font-family: Montserrat, sans-serif;
+  overflow: hidden;
 }
 
 button,
