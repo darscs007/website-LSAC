@@ -1,7 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Finger+Paint&family=Montserrat:wght@400;500;600;700;800&display=swap');
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scrollbar-width: none;
 }
 
 body {
@@ -11,7 +15,18 @@ body {
   background: #1d1d1d;
   color: #242424;
   font-family: Montserrat, sans-serif;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 button,

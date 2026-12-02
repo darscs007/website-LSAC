@@ -20,6 +20,13 @@
   min-height: 430px;
 }
 
+.forgot-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  aspect-ratio: 1.32 / 1;
+}
+
 .title-wrapper {
   margin-bottom: 24px;
   color: white;
@@ -106,6 +113,11 @@
 
   .login-container {
     min-height: 380px;
+  }
+
+  .forgot-container {
+    aspect-ratio: auto;
+    min-height: 320px;
   }
 
   .title-wrapper {

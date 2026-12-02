@@ -1,37 +1,39 @@
 .site-shell {
+  --header-height: clamp(50px, 5.833333vw, 112px);
   width: 100%;
   min-height: 100vh;
   margin: 0 auto;
-  background: #fff;
-  box-shadow: 0 0 36px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  background: white;
 }
 
-.navbar {
+.topbar {
   position: relative;
-  z-index: 5;
+  z-index: 10;
   width: 100%;
   aspect-ratio: 1920 / 112;
   line-height: 0;
 }
 
-.navbar-image {
+.topbar-image {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.logo {
+.brand,
+.menu-toggle {
   display: none;
 }
 
-.navbar-actions {
+.top-nav {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
-.navbar-actions button {
+.top-nav button {
   position: absolute;
   top: 0;
   height: 100%;
@@ -43,29 +45,29 @@
   cursor: pointer;
 }
 
-.navbar-actions .search-link {
+.top-nav .search-button {
   left: 75.6%;
   width: 7%;
   transform: translateX(-50%);
 }
 
-.navbar-actions .nav-button:nth-of-type(2) {
+.top-nav .nav-login {
   left: 84.15%;
   width: 6.5%;
-  transform: translate(-50%, -4%);
+  transform: translateX(-50%);
 }
 
-.navbar-actions .nav-button:nth-of-type(3) {
+.top-nav .nav-register {
   left: 93.2%;
   width: 8.2%;
-  transform: translate(-50%, -4%);
+  transform: translateX(-50%);
 }
 
-.navbar-actions .active {
-  background-image: url("./assets/Rectangle 69.png");
-  background-position: center;
+.top-nav button.active {
+  background-image: url('./assets/Rectangle 69.png');
   background-repeat: no-repeat;
-  background-size: clamp(60px, 6vw, 130px) auto;
+  background-position: center;
+  background-size: clamp(50px, 5.8vw, 111px) auto;
 }
 
 .auth-stage {
@@ -73,7 +75,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: calc(100vh - 84px);
+  min-height: calc(100vh - var(--header-height));
   overflow: hidden;
   padding: 24px 20px;
   background: #fff;
@@ -81,10 +83,11 @@
 
 .auth-graphic {
   position: absolute;
+  pointer-events: none;
 }
 
 .turtle-graphic {
-  top: 38px;
+  top: 8%;
   left: 8%;
   width: min(24vw, 350px);
   height: min(24vw, 350px);
@@ -92,7 +95,7 @@
 }
 
 .phone-graphic {
-  top: 12px;
+  top: 3%;
   right: -3%;
   width: min(40vw, 570px);
   height: auto;
@@ -106,73 +109,130 @@
 }
 
 @media (max-width: 700px) {
-  .navbar {
+  .site-shell {
+    --header-height: 76px;
+  }
+
+  .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 50px;
+    height: 76px;
     aspect-ratio: auto;
-    padding: 0 12px;
+    padding: 0 28px 0 24px;
     border-radius: 0 0 8px 8px;
-    background: #304fd5;
-    color: white;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    background: #2b4ed6;
+    box-shadow: 0 4px 7px rgba(0, 0, 0, 0.25);
   }
 
-  .navbar-image {
+  .topbar-image {
     display: none;
   }
 
-  .logo {
+  .brand {
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 24px;
     font-weight: 700;
-    line-height: 1;
   }
 
-  .logo strong {
-    font-size: 22px;
+  .brand img {
+    width: 44px;
+    height: 50px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
   }
 
-  .navbar-actions {
-    position: static;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 5px;
-    width: auto;
+  .menu-toggle {
+    display: block;
+    width: 42px;
+    height: 42px;
+    padding: 3px;
+    border: 0;
+    background: transparent;
+  }
+
+  .menu-toggle img {
+    display: block;
+    width: 100%;
     height: 100%;
+    object-fit: contain;
   }
 
-  .navbar-actions button {
+  .top-nav {
+    position: absolute;
+    z-index: 11;
+    inset: auto;
+    top: calc(100% - 1px);
+    right: 5.2%;
+    left: auto;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    box-sizing: border-box;
+    width: min(172px, calc(100vw - 32px));
+    height: auto;
+    padding: 8px;
+    border-radius: 0 0 8px 8px;
+    background: #2b4ed6;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+    line-height: normal;
+  }
+
+  .top-nav.menu-open {
+    display: flex;
+  }
+
+  .top-nav button {
     position: relative;
     top: auto;
-    width: auto;
-    height: auto;
-    padding: 5px 6px;
-    color: white;
-    font-size: 10px;
-    line-height: 1;
-    transform: none;
-  }
-
-  .navbar-actions .search-link,
-  .navbar-actions .nav-button:nth-of-type(2),
-  .navbar-actions .nav-button:nth-of-type(3) {
     left: auto;
-    width: auto;
+    width: 100%;
+    box-sizing: border-box;
+    height: 44px;
+    padding: 9px 10px;
+    color: white;
+    font-size: 17px;
+    line-height: 1.2;
+    text-align: left;
     transform: none;
   }
 
-  .navbar-actions .active {
+  .top-nav .search-button,
+  .top-nav .nav-login,
+  .top-nav .nav-register {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: 44px;
+    transform: none;
+  }
+
+  .top-nav .search-button {
+    order: 3;
+  }
+
+  .top-nav .nav-login {
+    order: 1;
+  }
+
+  .top-nav .nav-register {
+    order: 2;
+  }
+
+  .top-nav button.active {
     background-size: 100% 100%;
   }
 
   .auth-stage {
     align-items: flex-start;
-    min-height: calc(100vh - 50px);
+    min-height: calc(100vh - var(--header-height));
     padding: 28px 14px;
   }
 
