@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage.jsx'
 import SignUpPage from './pages/SignUp.jsx'
 import LoginPage from './pages/Login.jsx'
 import ForgotPasswordPage from './pages/ForgotPassword.jsx'
+import ProfilePage from './pages/Profile.jsx'
 import logoImage from './assets/logo.svg'
 import navbarImage from './assets/Group 164.png'
 import menuImage from './assets/Group 124.png'
@@ -14,6 +15,7 @@ import backgroundImage from './assets/Layer_1.png'
 function App() {
   const [page, setPage] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
 
   function goToPage(nextPage) {
     setPage(nextPage)
@@ -40,27 +42,53 @@ function App() {
           <img src={menuImage} alt="" />
         </button>
 
-        <nav className={menuOpen ? 'top-nav menu-open' : 'top-nav'}>
-          <button className="search-button" type="button" onClick={() => goToPage('home')} aria-label="Search">Search</button>
-          <button
-            type="button"
-            className={`nav-login ${page === 'login' || page === 'forgot' ? 'active' : ''}`}
-            onClick={() => goToPage('login')}
-          >
-            Login
-          </button>
-          <button
-            type="button"
-            className={`nav-register ${page === 'signup' ? 'active' : ''}`}
-            onClick={() => goToPage('signup')}
-          >
-            Register
-          </button>
+        <nav className={`top-nav${menuOpen ? ' menu-open' : ''}${isLoggedIn ? ' logged-in' : ''}`}>
+          <button className="search-button" type="button" onClick={() => goToPage('home')}>Search</button>
+          {isLoggedIn ? (
+            <>
+              <button
+                className={`nav-profile${page === 'profile' ? ' active' : ''}`}
+                type="button"
+                onClick={() => goToPage('profile')}
+              >
+                Profile
+              </button>
+              <button
+                className="nav-logout"
+                type="button"
+                onClick={() => {
+                  setIsLoggedIn(false)
+                  goToPage('home')
+                }}
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                className={`nav-login ${page === 'login' || page === 'forgot' ? 'active' : ''}`}
+                onClick={() => goToPage('login')}
+              >
+                Login
+              </button>
+              <button
+                type="button"
+                className={`nav-register ${page === 'signup' ? 'active' : ''}`}
+                onClick={() => goToPage('signup')}
+              >
+                Register
+              </button>
+            </>
+          )}
         </nav>
       </header>
 
       {page === 'home' ? (
-        <HomePage />
+        <HomePage isLoggedIn={isLoggedIn} />
+      ) : page === 'profile' && isLoggedIn ? (
+        <ProfilePage />
       ) : (
         <main className="auth-stage">
           <img className="auth-graphic turtle-graphic" src={turtleImage} alt="Mascota Vlog IT" />
@@ -70,7 +98,14 @@ function App() {
           {page === 'forgot' ? (
             <ForgotPasswordPage />
           ) : page === 'login' ? (
-            <LoginPage onSignup={() => goToPage('signup')} onForgot={() => goToPage('forgot')} />
+            <LoginPage
+              onSignup={() => goToPage('signup')}
+              onForgot={() => goToPage('forgot')}
+              onLogin={() => {
+                setIsLoggedIn(true)
+                goToPage('home')
+              }}
+            />
           ) : (
             <SignUpPage onLogin={() => goToPage('login')} />
           )}

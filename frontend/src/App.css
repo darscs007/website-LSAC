@@ -51,13 +51,15 @@
   transform: translateX(-50%);
 }
 
-.top-nav .nav-login {
+.top-nav .nav-login,
+.top-nav .nav-profile {
   left: 84.15%;
   width: 6.5%;
   transform: translateX(-50%);
 }
 
-.top-nav .nav-register {
+.top-nav .nav-register,
+.top-nav .nav-logout {
   left: 93.2%;
   width: 8.2%;
   transform: translateX(-50%);
@@ -68,6 +70,33 @@
   background-repeat: no-repeat;
   background-position: center;
   background-size: clamp(50px, 5.8vw, 111px) auto;
+}
+
+@media (min-width: 701px) {
+  .top-nav.logged-in .nav-profile,
+  .top-nav.logged-in .nav-logout {
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    height: 87.5%;
+    padding: 0;
+    background: #2b4ed6;
+    color: white;
+    font-size: clamp(8px, 1.35vw, 26px);
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    transform: translateX(-50%);
+  }
+
+  .top-nav.logged-in .nav-profile.active {
+    background-image: url('./assets/Rectangle 69.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: clamp(50px, 5.8vw, 111px) auto;
+  }
 }
 
 .auth-stage {
@@ -205,7 +234,9 @@
 
   .top-nav .search-button,
   .top-nav .nav-login,
-  .top-nav .nav-register {
+  .top-nav .nav-register,
+  .top-nav .nav-profile,
+  .top-nav .nav-logout {
     position: relative;
     top: auto;
     left: auto;
@@ -224,6 +255,14 @@
 
   .top-nav .nav-register {
     order: 2;
+  }
+
+  .top-nav .nav-profile {
+    order: 2;
+  }
+
+  .top-nav .nav-logout {
+    order: 3;
   }
 
   .top-nav button.active {

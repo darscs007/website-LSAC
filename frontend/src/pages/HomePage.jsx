@@ -8,13 +8,13 @@ import frameLines from '../assets/GroupLines.png'
 
 function SocialLinks() {
   return (
-    <footer className="social-footer" aria-label="Rețele sociale">
-      <img src={iconsImage} alt="Instagram, Facebook, YouTube și Twitch" />
+    <footer className="social-footer" aria-label="Retele sociale">
+      <img src={iconsImage} alt="Instagram, Facebook, YouTube si Twitch" />
     </footer>
   )
 }
 
-export default function HomePage() {
+export default function HomePage({ isLoggedIn = false }) {
   return (
     <main className="home-page">
       <section className="home-hero">
@@ -27,7 +27,7 @@ export default function HomePage() {
       </section>
 
       <div className="home-tagline">
-        Bine ai venit la platforma de vloguri a departamentului de IT!
+        {isLoggedIn ? 'Ai intrat in cont! Hatz cu vlog' : 'Bine ai venit la platforma de vloguri a departamentului de IT!'}
       </div>
 
       <section className="home-gallery">

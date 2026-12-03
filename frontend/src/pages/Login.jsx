@@ -4,12 +4,13 @@ import emailImage from '../../assets/emailImage.png'
 import passwordImage from '../../assets/password.png'
 import { useState } from 'react'
 
-export default function LoginPage({ onSignup, onForgot }) {
+export default function LoginPage({ onSignup, onForgot, onLogin }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
   function handleLogin(e) {
     e.preventDefault()
+    onLogin()
   }
 
   return (
