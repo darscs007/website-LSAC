@@ -5,6 +5,7 @@ import SignUpPage from './pages/SignUp.jsx'
 import LoginPage from './pages/Login.jsx'
 import ForgotPasswordPage from './pages/ForgotPassword.jsx'
 import ProfilePage from './pages/Profile.jsx'
+import CreatePostPage from './pages/CreatePost.jsx'
 import logoImage from './assets/logo.svg'
 import navbarImage from './assets/Group 164.png'
 import menuImage from './assets/Group 124.png'
@@ -47,7 +48,7 @@ function App() {
           {isLoggedIn ? (
             <>
               <button
-                className={`nav-profile${page === 'profile' ? ' active' : ''}`}
+                className={`nav-profile${page === 'profile' || page === 'create-post' ? ' active' : ''}`}
                 type="button"
                 onClick={() => goToPage('profile')}
               >
@@ -88,7 +89,9 @@ function App() {
       {page === 'home' ? (
         <HomePage isLoggedIn={isLoggedIn} />
       ) : page === 'profile' && isLoggedIn ? (
-        <ProfilePage />
+        <ProfilePage onCreatePost={() => goToPage('create-post')} />
+      ) : page === 'create-post' && isLoggedIn ? (
+        <CreatePostPage onClose={() => goToPage('profile')} />
       ) : (
         <main className="auth-stage">
           <img className="auth-graphic turtle-graphic" src={turtleImage} alt="Mascota Vlog IT" />

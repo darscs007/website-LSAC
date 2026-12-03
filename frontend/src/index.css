@@ -1,5 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Finger+Paint&family=Montserrat:wght@400;500;600;700;800&display=swap');
 
+:root {
+  --brand-blue: #2b4ed6;
+  --brand-blue-light: #4567ff;
+  --button-dark: #302d31;
+  --button-hover: #252227;
+  --surface-gray: #d9d9d9;
+  --error-red: #ff4545;
+  --focus-blue: #079cff;
+  --font-body: Montserrat, sans-serif;
+  --font-wordmark: 'Finger Paint', cursive;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -14,7 +26,7 @@ body {
   margin: 0;
   background: #1d1d1d;
   color: #242424;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;

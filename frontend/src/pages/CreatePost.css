@@ -1,0 +1,231 @@
+.create-post-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-height));
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: clamp(50px, 5.8vw, 82px) 3% 60px;
+  background: white;
+}
+
+.create-post-graphic {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  object-fit: contain;
+}
+
+.post-turtle {
+  top: 5%;
+  left: 8%;
+  width: min(24vw, 350px);
+}
+
+.post-phone {
+  top: 3%;
+  right: -3%;
+  width: min(40vw, 570px);
+}
+
+.post-doodle {
+  bottom: -5px;
+  left: 3%;
+  width: min(58vw, 820px);
+}
+
+.create-post-panel {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  align-items: stretch;
+  gap: 58px;
+  width: min(830px, 90vw);
+  min-height: 452px;
+  box-sizing: border-box;
+  padding: 22px 14px 20px;
+  border: 4px solid var(--focus-blue);
+  border-radius: 20px;
+  background: var(--brand-blue);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.close-post {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #080808;
+  font-size: 38px;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.upload-area {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 400px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--brand-blue-light);
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.upload-area input[type='file'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border: 1px solid white;
+  border-radius: 11px;
+  color: white;
+  font-size: 16px;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.upload-button img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.selected-video {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  overflow: hidden;
+  color: white;
+  font-size: 13px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 18px;
+  min-width: 0;
+  padding: 12px 12px 0 0;
+}
+
+.post-form input,
+.post-form textarea {
+  width: 100%;
+  min-height: 58px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: white;
+  font: inherit;
+  font-size: 20px;
+  resize: vertical;
+}
+
+.post-form input::placeholder,
+.post-form textarea::placeholder {
+  color: white;
+  opacity: 1;
+}
+
+.post-vlog-button {
+  align-self: center;
+  width: min(100%, 273px);
+  min-height: 52px;
+  margin-top: 42px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--button-dark);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  color: white;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .create-post-stage {
+    padding: 26px 4% 40px;
+  }
+
+  .post-turtle {
+    top: 10px;
+    left: -45px;
+    width: 150px;
+  }
+
+  .post-phone {
+    top: 18px;
+    right: -100px;
+    width: min(52vw, 280px);
+  }
+
+  .post-doodle {
+    bottom: 0;
+    left: -105px;
+    width: 390px;
+  }
+
+  .create-post-panel {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    width: 100%;
+    min-height: 0;
+    padding: 48px 14px 18px;
+    border-radius: 15px;
+  }
+
+  .close-post {
+    top: 7px;
+    right: 12px;
+    font-size: 32px;
+  }
+
+  .upload-area {
+    min-height: min(65vw, 260px);
+    border-radius: 13px;
+  }
+
+  .post-form {
+    gap: 12px;
+    padding: 0 4px;
+  }
+
+  .post-form input,
+  .post-form textarea {
+    min-height: 48px;
+    font-size: 17px;
+  }
+
+  .post-vlog-button {
+    min-height: 46px;
+    margin-top: 14px;
+    font-size: 17px;
+  }
+}

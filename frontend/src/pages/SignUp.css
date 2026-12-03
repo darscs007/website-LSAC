@@ -4,7 +4,7 @@
   width: min(37vw, 535px);
   padding: 40px 64px 30px;
   border-radius: 10px;
-  background: #304fd5;
+  background: var(--brand-blue);
   color: white;
   box-shadow: 0 3px 7px rgba(0, 0, 0, 0.4);
 }
@@ -59,7 +59,7 @@
   padding: 0 24px;
   border: none;
   border-radius: 7px;
-  background: #322e33;
+  background: var(--button-dark);
   color: white;
   font-size: 20px;
   font-weight: 700;
@@ -67,7 +67,7 @@
 }
 
 .auth-submit:hover {
-  background: #252227;
+  background: var(--button-hover);
 }
 
 .forgot-password {
