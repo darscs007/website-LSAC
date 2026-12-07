@@ -186,6 +186,38 @@
   object-fit: contain;
 }
 
+.video-player {
+  display: block;
+  height: auto;
+  background: #d8d8d8;
+  object-fit: contain;
+}
+
+.video-player-wrap {
+  position: relative;
+}
+
+.video-play-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.video-play-overlay img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
 .video-meta {
   display: flex;
   align-items: center;

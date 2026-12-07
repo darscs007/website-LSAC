@@ -7,10 +7,28 @@ import { useState } from 'react'
 export default function LoginPage({ onSignup, onForgot, onLogin }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [message, setMessage] = useState('')
 
-  function handleLogin(e) {
+  async function handleLogin(e) {
     e.preventDefault()
-    onLogin()
+
+    try {
+      const response = await fetch('http://localhost:6969/user-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      })
+      const result = await response.json()
+
+      if (!response.ok) {
+        setMessage(result.message || 'Nu s-a putut face login.')
+        return
+      }
+
+      onLogin(result.user)
+    } catch (error) {
+      setMessage('Nu s-a putut conecta la server.')
+    }
   }
 
   return (
@@ -38,6 +56,7 @@ export default function LoginPage({ onSignup, onForgot, onLogin }) {
         <div className="button-wrapper">
           <button className="auth-submit" type="submit">Log in</button>
         </div>
+        {message && <p className="auth-message">{message}</p>}
       </form>
 
       <p className="auth-switch">No account? Press here to <button type="button" onClick={onSignup}>sign up</button></p>

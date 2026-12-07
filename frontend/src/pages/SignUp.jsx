@@ -15,7 +15,7 @@ export default function SignUpPage({onLogin}){
     const [rememberConfirmPassword, setRememberConfirmPassword] = useState('')
     const [message, setMessage] = useState('')
 
-    function handleSignUp(e){
+    async function handleSignUp(e){
         e.preventDefault()
 
         if(rememberPassword !== rememberConfirmPassword){
@@ -23,8 +23,28 @@ export default function SignUpPage({onLogin}){
             return
         }
 
-        
-        setMessage('dupa conectarea backendului va mere')
+        try {
+            const response = await fetch('http://localhost:6969/user-post', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: rememberName,
+                    phone: rememberPhone,
+                    email: rememberEmail,
+                    password: rememberPassword,
+                }),
+            })
+            const result = await response.json()
+
+            if (!response.ok) {
+                setMessage(result.message || 'Nu s-a putut crea contul.')
+                return
+            }
+
+            setMessage('Cont creat. Te poti loga acum.')
+        } catch (error) {
+            setMessage('Nu s-a putut conecta la server.')
+        }
     }
 
     return(

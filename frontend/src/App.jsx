@@ -16,7 +16,8 @@ import backgroundImage from './assets/Layer_1.png'
 function App() {
   const [page, setPage] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [currentUser, setCurrentUser] = useState(null)
+  const isLoggedIn = Boolean(currentUser)
 
   function goToPage(nextPage) {
     setPage(nextPage)
@@ -58,7 +59,7 @@ function App() {
                 className="nav-logout"
                 type="button"
                 onClick={() => {
-                  setIsLoggedIn(false)
+                  setCurrentUser(null)
                   goToPage('home')
                 }}
               >
@@ -89,9 +90,12 @@ function App() {
       {page === 'home' ? (
         <HomePage isLoggedIn={isLoggedIn} />
       ) : page === 'profile' && isLoggedIn ? (
-        <ProfilePage onCreatePost={() => goToPage('create-post')} />
+        <ProfilePage
+          user={currentUser}
+          onCreatePost={() => goToPage('create-post')}
+        />
       ) : page === 'create-post' && isLoggedIn ? (
-        <CreatePostPage onClose={() => goToPage('profile')} />
+        <CreatePostPage userId={currentUser.id} onClose={() => goToPage('profile')} />
       ) : (
         <main className="auth-stage">
           <img className="auth-graphic turtle-graphic" src={turtleImage} alt="Mascota Vlog IT" />
@@ -104,8 +108,8 @@ function App() {
             <LoginPage
               onSignup={() => goToPage('signup')}
               onForgot={() => goToPage('forgot')}
-              onLogin={() => {
-                setIsLoggedIn(true)
+              onLogin={(user) => {
+                setCurrentUser(user)
                 goToPage('home')
               }}
             />
